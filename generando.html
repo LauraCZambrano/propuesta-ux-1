@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generando tu columna — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="nueva" data-crumb="Generando columna" data-crumb-parent="Nueva columna" data-crumb-parent-href="nueva-columna.html">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido" style="max-width:680px">
+      <div class="tc" style="margin:32px 0 28px">
+        <div class="modal-icon" style="margin:0 auto 16px;background:var(--blue-soft);color:var(--st-investigado)"><span data-icon="sparkles" data-icon-size="24"></span></div>
+        <h1 style="font-size:clamp(22px,3vw,28px);font-weight:900">Estamos produciendo tu columna</h1>
+        <p class="muted mt-2" id="gen-sub">«La reforma judicial y el silencio de los medios regionales»</p>
+      </div>
+
+      <div class="progress mb-5" aria-hidden="true"><span id="gen-progress" style="width:4%"></span></div>
+
+      <div class="gen-list" id="gen-list" aria-live="polite">
+        <div class="gen-item" data-ms="1400"><span data-icon="search"></span> Investigación y fuentes <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+        <div class="gen-item" data-ms="2000"><span data-icon="file-text"></span> Columna escrita con tu estilo <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+        <div class="gen-item" data-ms="1600"><span data-icon="mic"></span> Podcast con tu voz <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+        <div class="gen-item" data-ms="1500"><span data-icon="image"></span> Galería de imágenes (3) <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+        <div class="gen-item" data-ms="1700"><span data-icon="video"></span> Video reel vertical <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+        <div class="gen-item" data-ms="1200"><span data-icon="download"></span> PDF editorial con tu marca <span class="gi-state muted">en cola</span><span class="gi-spin spinner" aria-hidden="true"></span><span class="gi-check" data-icon="check"></span></div>
+      </div>
+
+      <p class="tc muted mt-5" style="font-size:14px">
+        No tienes que esperar aquí: te avisaremos cuando esté lista.<br>
+        <a href="columnas.html" style="color:var(--st-investigado)">Seguir trabajando mientras tanto →</a>
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const items = Array.from(document.querySelectorAll('.gen-item'));
+      const bar = document.getElementById('gen-progress');
+      const total = items.reduce((acc, el) => acc + parseInt(el.dataset.ms, 10), 0);
+      let elapsed = 0;
+
+      function run(i) {
+        if (i >= items.length) {
+          bar.style.width = '100%';
+          TARIMAH.toast('¡Tu columna está lista!', 'Revisa todos los formatos generados.', 'success');
+          setTimeout(() => { window.location.href = 'columna-detalle.html?nueva=1'; }, 1200);
+          return;
+        }
+        const el = items[i];
+        el.classList.add('run');
+        el.querySelector('.gi-state').textContent = 'generando…';
+        setTimeout(function () {
+          el.classList.remove('run');
+          el.classList.add('ok');
+          el.querySelector('.gi-state').textContent = 'listo';
+          elapsed += parseInt(el.dataset.ms, 10);
+          bar.style.width = Math.round((elapsed / total) * 96) + '%';
+          run(i + 1);
+        }, parseInt(el.dataset.ms, 10));
+      }
+      run(0);
+    })();
+  </script>
+</body>
+</html>

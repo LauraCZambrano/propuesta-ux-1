@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="config" data-crumb="Perfil">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido" style="max-width:680px">
+      <div class="page-head">
+        <div>
+          <h1>Tu perfil</h1>
+          <p class="page-sub">Datos de tu cuenta personal.</p>
+        </div>
+      </div>
+
+      <div class="card mb-5">
+        <h2 style="font-size:17px;font-weight:700;margin-bottom:16px">Información personal</h2>
+        <div class="field">
+          <label for="pf-name">Nombre completo</label>
+          <input class="input" type="text" id="pf-name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="pf-email">Correo electrónico</label>
+          <input class="input" type="email" id="pf-email" value="ana@parteaguas.mx" autocomplete="email">
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="pf-save">Guardar cambios</button>
+      </div>
+
+      <div class="card mb-5">
+        <h2 style="font-size:17px;font-weight:700;margin-bottom:16px">Cambiar contraseña</h2>
+        <div class="field">
+          <label for="pw-now">Contraseña actual</label>
+          <div class="input-group">
+            <input class="input" type="password" id="pw-now" autocomplete="current-password">
+            <button class="input-affix" type="button" data-toggle-pw="pw-now" aria-label="Mostrar contraseña"><span data-icon="eye"></span></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pw-new">Contraseña nueva</label>
+          <div class="input-group">
+            <input class="input" type="password" id="pw-new" autocomplete="new-password" aria-describedby="pw-rules">
+            <button class="input-affix" type="button" data-toggle-pw="pw-new" aria-label="Mostrar contraseña"><span data-icon="eye"></span></button>
+          </div>
+          <ul class="pw-checklist" id="pw-rules" aria-live="polite">
+            <li data-rule="len">Mínimo 8 caracteres</li>
+            <li data-rule="upper">Una mayúscula</li>
+            <li data-rule="lower">Una minúscula</li>
+            <li data-rule="num">Un número</li>
+            <li data-rule="sym">Un símbolo</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" id="pw-save">Actualizar contraseña</button>
+      </div>
+
+      <div class="card" style="border-color:color-mix(in srgb, var(--red) 45%, var(--border))">
+        <h2 style="font-size:17px;font-weight:700;margin-bottom:4px">Zona de peligro</h2>
+        <p class="muted" style="font-size:14px;margin-bottom:16px">Eliminar tu cuenta borra tus columnas, tu voz clonada y tu perfil editorial. No hay vuelta atrás.</p>
+        <button class="btn btn-danger btn-sm" type="button" data-open-modal="modal-delete-account"><span data-icon="trash" data-icon-size="15"></span> Eliminar cuenta</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal eliminar cuenta -->
+  <div class="modal-backdrop" id="modal-delete-account" role="dialog" aria-modal="true" aria-labelledby="da-title">
+    <div class="modal">
+      <div class="modal-icon modal-icon--warn"><span data-icon="alert-triangle" data-icon-size="22"></span></div>
+      <h2 id="da-title">¿Eliminar tu cuenta definitivamente?</h2>
+      <p>Se borrarán tus 7 columnas, tu voz y tu configuración. Escribe <strong>ELIMINAR</strong> para confirmar.</p>
+      <div class="field mt-4">
+        <label class="sr-only" for="da-confirm">Escribe ELIMINAR para confirmar</label>
+        <input class="input" type="text" id="da-confirm" placeholder="ELIMINAR" data-autofocus>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-modal>Conservar mi cuenta</button>
+        <button class="btn btn-danger" type="button" id="da-btn" disabled>Eliminar cuenta</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      const name = document.getElementById('pf-name');
+      name.value = T.currentUser().name;
+
+      document.getElementById('pf-save').addEventListener('click', function () {
+        if (name.value.trim().length < 2) { T.toast('Revisa tu nombre', 'El nombre no puede quedar vacío.', 'error'); return; }
+        T.store.set('nombre', name.value.trim());
+        T.toast('Perfil actualizado', 'Tus datos se guardaron correctamente.', 'success');
+      });
+
+      /* Checklist de contraseña */
+      const pwNew = document.getElementById('pw-new');
+      const rules = {
+        len: v => v.length >= 8,
+        upper: v => /[A-ZÁÉÍÓÚÑ]/.test(v),
+        lower: v => /[a-záéíóúñ]/.test(v),
+        num: v => /\d/.test(v),
+        sym: v => /[^A-Za-z0-9\sáéíóúñÁÉÍÓÚÑ]/.test(v)
+      };
+      pwNew.addEventListener('input', function () {
+        Object.keys(rules).forEach(k =>
+          document.querySelector('[data-rule="' + k + '"]').classList.toggle('ok', rules[k](pwNew.value)));
+      });
+      document.getElementById('pw-save').addEventListener('click', function () {
+        const now = document.getElementById('pw-now');
+        if (!now.value) { T.toast('Falta tu contraseña actual', 'Escríbela para confirmar el cambio.', 'error'); now.focus(); return; }
+        if (!Object.keys(rules).every(k => rules[k](pwNew.value))) { T.toast('Contraseña débil', 'Cumple todos los requisitos de la lista.', 'error'); pwNew.focus(); return; }
+        now.value = ''; pwNew.value = ''; pwNew.dispatchEvent(new Event('input'));
+        T.toast('Contraseña actualizada', 'Úsala en tu próximo inicio de sesión.', 'success');
+      });
+
+      /* Confirmación tipada para eliminar */
+      const confirmIn = document.getElementById('da-confirm');
+      const daBtn = document.getElementById('da-btn');
+      confirmIn.addEventListener('input', () => { daBtn.disabled = confirmIn.value.trim() !== 'ELIMINAR'; });
+      daBtn.addEventListener('click', function () {
+        T.closeModal(document.getElementById('modal-delete-account'));
+        T.toast('Cuenta eliminada (simulado)', 'Te llevamos a la página de inicio.');
+        setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>

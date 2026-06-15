@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logs de errores — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="logs" data-crumb="Logs de errores">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido">
+      <div class="page-head">
+        <div>
+          <h1>Logs de errores</h1>
+          <p class="page-sub">Qué falló durante la generación y publicación, y cómo resolverlo.</p>
+        </div>
+      </div>
+
+      <div class="row mb-5" style="gap:12px">
+        <label class="sr-only" for="log-filter">Filtrar por tipo</label>
+        <select class="input" id="log-filter" style="width:260px;flex:none">
+          <option value="">Todos los tipos</option>
+          <option value="column">Generación de columna</option>
+          <option value="image">Generación de imágenes</option>
+          <option value="audio">Generación de audio</option>
+          <option value="video">Generación de video</option>
+          <option value="pdf">Generación de PDF</option>
+          <option value="instagram">Publicación Instagram</option>
+        </select>
+        <p class="muted" id="log-count" style="font-size:13.5px" aria-live="polite"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Columna</th>
+              <th scope="col">Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      const BADGE = { column: 'investigado', image: 'multimedia', audio: 'multimedia', video: 'multimedia', pdf: 'distribuido', instagram: 'distribuido' };
+      const body = document.getElementById('log-body');
+      const filter = document.getElementById('log-filter');
+
+      function render() {
+        const rows = MOCK.logs.filter(l => !filter.value || l.step === filter.value);
+        document.getElementById('log-count').textContent = rows.length + ' evento' + (rows.length === 1 ? '' : 's');
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="4"><div class="empty" style="border:none"><div class="empty-icon">' + T.icon('check', 24) + '</div><h2>Sin errores de este tipo</h2><p>Todo ha corrido sin problemas.</p></div></td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map(function (l, i) {
+          return '<tr>' +
+            '<td style="white-space:nowrap;color:var(--text-muted);font-size:13.5px">' + l.ts + '</td>' +
+            '<td><span class="badge badge--' + BADGE[l.step] + ' badge--plain">' + MOCK.stepLabels[l.step] + '</span></td>' +
+            '<td><a href="columna-detalle.html?slug=' + l.slug + '" style="color:var(--st-investigado);text-decoration:none;font-size:14px">' + l.column + '</a></td>' +
+            '<td>' + l.msg +
+              ' <button class="btn btn-ghost btn-sm" data-detail="' + i + '" aria-expanded="false" style="padding:2px 8px;min-height:28px;font-size:12.5px">Ver detalle</button>' +
+              '<div class="log-details" id="detail-' + i + '" hidden>' + l.detail + '</div>' +
+            '</td></tr>';
+        }).join('');
+
+        body.querySelectorAll('[data-detail]').forEach(btn => btn.addEventListener('click', function () {
+          const d = document.getElementById('detail-' + btn.dataset.detail);
+          d.hidden = !d.hidden;
+          btn.setAttribute('aria-expanded', String(!d.hidden));
+          btn.textContent = d.hidden ? 'Ver detalle' : 'Ocultar';
+        }));
+      }
+
+      filter.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

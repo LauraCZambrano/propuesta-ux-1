@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacio publicitario — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="publicidad" data-crumb="Espacio publicitario">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido" style="max-width:680px">
+      <div class="tc" style="margin-top:48px">
+        <div class="modal-icon" style="margin:0 auto 20px;width:72px;height:72px;background:var(--blue-soft);color:var(--st-investigado)">
+          <span data-icon="megaphone" data-icon-size="32"></span>
+        </div>
+        <h1 style="font-size:clamp(24px,3vw,30px);font-weight:900">Espacio publicitario</h1>
+        <p class="muted mt-3" style="max-width:440px;margin-left:auto;margin-right:auto">
+          Pronto podrás vender espacios en tu podcast, newsletter y PDF, y gestionar a tus anunciantes desde aquí.
+        </p>
+        <span class="badge badge--investigado mt-5" style="font-size:12.5px">Próximamente</span>
+
+        <div class="card mt-6" style="text-align:left">
+          <h2 style="font-size:16px;font-weight:700;margin-bottom:12px">Lo que viene en esta sección</h2>
+          <ul class="plan-feats" style="margin-bottom:0">
+            <li><span data-icon="check" data-icon-size="16"></span> Menciones patrocinadas en tu podcast, con tu propia voz</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Banners en tu newsletter y PDF editorial</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Reporte de alcance para tus anunciantes</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary mt-6" type="button" id="notify-btn">
+          <span data-icon="zap" data-icon-size="16"></span> Avísame cuando esté listo
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.getElementById('notify-btn').addEventListener('click', function () {
+      this.outerHTML = '<span class="badge badge--completado" style="font-size:12.5px;margin-top:32px">Te avisaremos por correo</span>';
+      TARIMAH.toast('¡Anotada!', 'Serás de las primeras en probar el espacio publicitario.', 'success');
+    });
+  </script>
+</body>
+</html>

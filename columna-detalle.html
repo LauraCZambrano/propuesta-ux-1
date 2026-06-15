@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de columna — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="columnas" data-crumb="Detalle de columna" data-crumb-parent="Mis columnas" data-crumb-parent-href="columnas.html">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido">
+      <a href="columnas.html" class="muted" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;margin-bottom:16px">
+        <span data-icon="arrow-left" data-icon-size="15"></span> Volver a mis columnas
+      </a>
+
+      <header class="detail-head">
+        <h1 id="d-title">La reforma judicial y el silencio de los medios regionales</h1>
+        <div class="detail-meta">
+          <span class="date" style="display:inline-flex;align-items:center;gap:6px"><span data-icon="calendar" data-icon-size="13"></span> <span id="d-date">11 jun 2026</span></span>
+          <span id="d-badge"></span>
+          <span id="d-pipeline"></span>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" type="button" data-open-modal="modal-publish" id="d-publish"><span data-icon="globe" data-icon-size="15"></span> Publicar</button>
+          <button class="btn btn-outline btn-sm" type="button" id="d-pdf-btn"><span data-icon="download" data-icon-size="15"></span> Descargar PDF</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="d-regen"><span data-icon="refresh" data-icon-size="15"></span> Regenerar todo</button>
+        </div>
+      </header>
+
+      <!-- Tabs por formato -->
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Formatos de la columna">
+          <button class="tab" role="tab" id="tab-texto" aria-controls="panel-texto" aria-selected="true"><span class="tab-dot" aria-hidden="true"></span> Columna</button>
+          <button class="tab" role="tab" id="tab-podcast" aria-controls="panel-podcast" aria-selected="false" tabindex="-1"><span class="tab-dot" aria-hidden="true"></span> Podcast</button>
+          <button class="tab" role="tab" id="tab-imagenes" aria-controls="panel-imagenes" aria-selected="false" tabindex="-1"><span class="tab-dot" aria-hidden="true"></span> Imágenes</button>
+          <button class="tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1"><span class="tab-dot" aria-hidden="true"></span> Video reel</button>
+          <button class="tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1"><span class="tab-dot" aria-hidden="true"></span> PDF</button>
+          <button class="tab" role="tab" id="tab-ig" aria-controls="panel-ig" aria-selected="false" tabindex="-1"><span class="tab-dot" aria-hidden="true"></span> Instagram</button>
+        </div>
+
+        <!-- Columna escrita -->
+        <section class="tab-panel" id="panel-texto" role="tabpanel" aria-labelledby="tab-texto">
+          <div class="row-between mb-4">
+            <p class="muted" style="font-size:13.5px"><span id="word-count">~640</span> palabras · Tono conversacional</p>
+            <div class="row" id="edit-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="edit-btn"><span data-icon="pencil" data-icon-size="15"></span> Editar texto</button>
+            </div>
+          </div>
+          <article class="article-body" id="article-view"></article>
+          <div id="article-edit" hidden>
+            <label class="sr-only" for="article-ta">Texto de la columna</label>
+            <textarea class="input" id="article-ta"></textarea>
+            <div class="row mt-3">
+              <button class="btn btn-primary btn-sm" type="button" id="save-btn"><span data-icon="check" data-icon-size="15"></span> Guardar cambios</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="cancel-btn">Cancelar</button>
+              <span class="muted" style="font-size:13px">Editar el texto no afecta a los formatos ya generados hasta que regeneres.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Podcast -->
+        <section class="tab-panel" id="panel-podcast" role="tabpanel" aria-labelledby="tab-podcast" hidden>
+          <div class="player">
+            <button class="play-btn" type="button" id="play-btn" aria-label="Reproducir podcast"><span data-icon="play" data-icon-size="20"></span></button>
+            <div class="player-body">
+              <p style="font-weight:700;font-size:15px">Parteaguas — episodio del 11 de junio</p>
+              <p class="muted" style="font-size:13px">Narrado con tu voz: Valentina — cálida y cercana</p>
+              <div class="wave mt-2" id="wave" aria-hidden="true"></div>
+              <div class="player-time"><span id="time-now">0:00</span><span>6:32</span></div>
+            </div>
+          </div>
+          <div class="row mt-4">
+            <button class="btn btn-outline btn-sm" type="button" onclick="TARIMAH.toast('Audio descargado', 'parteaguas-ep-11jun.mp3 (simulado)', 'success')"><span data-icon="download" data-icon-size="15"></span> Descargar MP3</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Regenerando audio', 'Te avisaremos cuando el nuevo podcast esté listo.')"><span data-icon="refresh" data-icon-size="15"></span> Regenerar con otro énfasis</button>
+          </div>
+        </section>
+
+        <!-- Imágenes -->
+        <section class="tab-panel" id="panel-imagenes" role="tabpanel" aria-labelledby="tab-imagenes" hidden>
+          <p class="muted mb-4" style="font-size:14px">Tres visuales cohesivos generados con tu identidad de marca.</p>
+          <div class="media-grid">
+            <figure class="media-ph" style="margin:0">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Imagen editorial 1: composición abstracta de columnas"><rect width="400" height="300" fill="#efece5"/><rect x="60" y="60" width="40" height="180" fill="#303030"/><rect x="120" y="100" width="40" height="140" fill="#0056d3"/><rect x="180" y="80" width="40" height="160" fill="#303030"/><rect x="240" y="130" width="40" height="110" fill="#c1db83"/><rect x="300" y="90" width="40" height="150" fill="#d82d05"/><circle cx="330" cy="60" r="22" fill="#0056d3"/></svg>
+              <figcaption class="row-between" style="padding:10px 12px;font-size:12.5px;color:var(--text-faint)">Portada<button class="icon-btn" style="width:30px;height:30px" aria-label="Descargar imagen 1" onclick="TARIMAH.toast('Imagen descargada', 'imagen-portada.png (simulado)', 'success')"><span data-icon="download" data-icon-size="14"></span></button></figcaption>
+            </figure>
+            <figure class="media-ph" style="margin:0">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Imagen editorial 2: balanza de la justicia abstracta"><rect width="400" height="300" fill="#303030"/><line x1="200" y1="50" x2="200" y2="220" stroke="#efece5" stroke-width="8"/><line x1="100" y1="90" x2="300" y2="90" stroke="#efece5" stroke-width="8"/><circle cx="100" cy="150" r="38" fill="#0056d3"/><circle cx="300" cy="170" r="38" fill="#d82d05"/><rect x="140" y="220" width="120" height="16" fill="#c1db83"/></svg>
+              <figcaption class="row-between" style="padding:10px 12px;font-size:12.5px;color:var(--text-faint)">Interior 1<button class="icon-btn" style="width:30px;height:30px" aria-label="Descargar imagen 2" onclick="TARIMAH.toast('Imagen descargada', 'imagen-interior-1.png (simulado)', 'success')"><span data-icon="download" data-icon-size="14"></span></button></figcaption>
+            </figure>
+            <figure class="media-ph" style="margin:0">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Imagen editorial 3: periódicos en silencio"><rect width="400" height="300" fill="#efece5"/><rect x="50" y="70" width="140" height="180" fill="#fff" stroke="#303030" stroke-width="3"/><line x1="70" y1="100" x2="170" y2="100" stroke="#303030" stroke-width="6"/><line x1="70" y1="125" x2="170" y2="125" stroke="#b1ada3" stroke-width="4"/><line x1="70" y1="145" x2="150" y2="145" stroke="#b1ada3" stroke-width="4"/><rect x="210" y="70" width="140" height="180" fill="#fff" stroke="#303030" stroke-width="3"/><line x1="230" y1="100" x2="330" y2="100" stroke="#d82d05" stroke-width="6"/><circle cx="280" cy="170" r="34" fill="none" stroke="#0056d3" stroke-width="6"/><line x1="256" y1="194" x2="304" y2="146" stroke="#0056d3" stroke-width="6"/></svg>
+              <figcaption class="row-between" style="padding:10px 12px;font-size:12.5px;color:var(--text-faint)">Interior 2<button class="icon-btn" style="width:30px;height:30px" aria-label="Descargar imagen 3" onclick="TARIMAH.toast('Imagen descargada', 'imagen-interior-2.png (simulado)', 'success')"><span data-icon="download" data-icon-size="14"></span></button></figcaption>
+            </figure>
+          </div>
+          <button class="btn btn-ghost btn-sm mt-4" type="button" onclick="TARIMAH.toast('Regenerando galería', 'Las nuevas imágenes conservarán tu paleta de marca.')"><span data-icon="refresh" data-icon-size="15"></span> Regenerar las 3 imágenes</button>
+        </section>
+
+        <!-- Video -->
+        <section class="tab-panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+          <div class="video-frame">
+            <svg viewBox="0 0 230 409" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><rect width="230" height="409" fill="#303030"/><rect x="25" y="60" width="180" height="10" fill="#efece5"/><rect x="25" y="84" width="130" height="10" fill="#8a867e"/><rect x="40" y="150" width="150" height="120" rx="8" fill="#0056d3"/><rect x="25" y="320" width="180" height="8" fill="#c1db83"/><rect x="25" y="340" width="120" height="8" fill="#8a867e"/></svg>
+            <button class="video-overlay" type="button" id="video-play" aria-label="Reproducir video reel">
+              <span class="vo-btn"><span data-icon="play" data-icon-size="24"></span></span>
+            </button>
+          </div>
+          <p class="tc muted mt-3" style="font-size:13.5px">Reel vertical · 0:24 · subtítulos incluidos</p>
+          <div class="row mt-4" style="justify-content:center">
+            <button class="btn btn-outline btn-sm" type="button" onclick="TARIMAH.toast('Video descargado', 'reel-reforma-judicial.mp4 (simulado)', 'success')"><span data-icon="download" data-icon-size="15"></span> Descargar MP4</button>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Regenerando reel', 'Te avisaremos cuando el nuevo video esté listo.')"><span data-icon="refresh" data-icon-size="15"></span> Regenerar</button>
+          </div>
+        </section>
+
+        <!-- PDF -->
+        <section class="tab-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+          <div class="row" style="align-items:flex-start;gap:24px">
+            <div class="media-ph" style="width:230px;flex:none">
+              <svg viewBox="0 0 230 320" role="img" aria-label="Vista previa del PDF editorial"><rect width="230" height="320" fill="#fff"/><rect x="0" y="0" width="230" height="56" fill="#0056d3"/><rect x="20" y="20" width="90" height="14" fill="#efece5"/><rect x="20" y="80" width="190" height="12" fill="#303030"/><rect x="20" y="98" width="150" height="12" fill="#303030"/><rect x="20" y="130" width="190" height="6" fill="#b1ada3"/><rect x="20" y="144" width="190" height="6" fill="#b1ada3"/><rect x="20" y="158" width="170" height="6" fill="#b1ada3"/><rect x="20" y="180" width="190" height="70" rx="4" fill="#efece5"/><rect x="20" y="270" width="120" height="6" fill="#b1ada3"/><rect x="0" y="304" width="230" height="16" fill="#c1db83"/></svg>
+            </div>
+            <div style="flex:1;min-width:240px">
+              <h2 style="font-size:18px;font-weight:700">PDF editorial maquetado</h2>
+              <p class="muted mt-2" style="font-size:14.5px">Tu columna en formato de publicación: portada con tu logo, tipografía editorial y colores de tu marca. Listo para compartir o imprimir.</p>
+              <ul class="plan-feats mt-4">
+                <li><span data-icon="check" data-icon-size="16"></span> 4 páginas · tamaño carta</li>
+                <li><span data-icon="check" data-icon-size="16"></span> Incluye las 3 imágenes generadas</li>
+                <li><span data-icon="check" data-icon-size="16"></span> Código QR hacia el podcast</li>
+              </ul>
+              <button class="btn btn-primary btn-sm" type="button" onclick="TARIMAH.toast('PDF descargado', 'reforma-judicial-parteaguas.pdf (simulado)', 'success')"><span data-icon="download" data-icon-size="15"></span> Descargar PDF</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instagram -->
+        <section class="tab-panel" id="panel-ig" role="tabpanel" aria-labelledby="tab-ig" hidden>
+          <div class="row" style="align-items:flex-start;gap:32px">
+            <div class="phone" aria-label="Vista previa del post de Instagram">
+              <div class="phone-screen">
+                <div class="ig-head"><span class="avatar">P</span> parteaguas.mx</div>
+                <svg viewBox="0 0 230 230" aria-hidden="true" style="display:block;width:100%"><rect width="230" height="230" fill="#efece5"/><rect x="24" y="40" width="182" height="22" fill="#303030"/><rect x="24" y="70" width="140" height="22" fill="#303030"/><rect x="24" y="118" width="100" height="10" fill="#d82d05"/><rect x="24" y="170" width="60" height="36" rx="4" fill="#0056d3"/><text x="34" y="194" font-family="Arial" font-size="14" fill="#fff">1/5</text></svg>
+                <div class="ig-foot"><strong>parteaguas.mx</strong> La reforma se discute allá, pero se aplicará acá. Desliza para entender el silencio regional. 🧵</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:240px">
+              <h2 style="font-size:18px;font-weight:700">Carrusel de 5 láminas</h2>
+              <p class="muted mt-2" style="font-size:14.5px">Resumen visual de tu columna con tu paleta y tipografía, más caption con llamado a leer la versión completa.</p>
+              <div class="row mt-4">
+                <button class="btn btn-primary btn-sm" type="button" id="ig-publish"><span class="spinner" aria-hidden="true"></span><span class="btn-label"><span data-icon="instagram" data-icon-size="15"></span> Publicar en Instagram</span></button>
+                <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Carrusel descargado', '5 láminas en PNG (simulado)', 'success')"><span data-icon="download" data-icon-size="15"></span> Descargar láminas</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal publicar -->
+  <div class="modal-backdrop" id="modal-publish" role="dialog" aria-modal="true" aria-labelledby="pub-title">
+    <div class="modal">
+      <div class="modal-icon modal-icon--ok"><span data-icon="globe" data-icon-size="22"></span></div>
+      <h2 id="pub-title">Publicar esta columna</h2>
+      <p>Se publicará en tu web y se enviará a tus canales conectados. Podrás archivarla cuando quieras.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-modal>Cancelar</button>
+        <button class="btn btn-primary" type="button" id="confirm-publish" data-autofocus>Publicar ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal éxito -->
+  <div class="modal-backdrop" id="modal-success" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <div class="modal tc">
+      <div class="modal-icon modal-icon--ok" style="margin:0 auto 12px"><span data-icon="check" data-icon-size="24"></span></div>
+      <h2 id="ok-title">¡Columna publicada!</h2>
+      <p>Tu columna ya está en tu web y en camino a Instagram y tu newsletter.</p>
+      <div class="modal-actions" style="justify-content:center">
+        <a class="btn btn-outline" href="columnas.html">Ver mis columnas</a>
+        <a class="btn btn-primary" href="nueva-columna.html" data-autofocus>Escribir la siguiente</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      const col = MOCK.columns.find(c => c.slug === slug) || MOCK.columns[0];
+
+      /* Cabecera */
+      document.getElementById('d-title').textContent = col.title;
+      document.title = col.title + ' — TarimaH';
+      document.getElementById('d-date').textContent = col.date;
+      document.getElementById('d-badge').innerHTML = T.statusBadge(col.status);
+      document.getElementById('d-pipeline').innerHTML = T.pipeline(col.status);
+      if (col.status === 'distribuido' || col.status === 'completado') {
+        const pub = document.getElementById('d-publish');
+        pub.outerHTML = '<span class="badge badge--completado">Publicada en web</span>';
+      }
+
+      if (params.get('nueva')) {
+        setTimeout(() => T.toast('Bienvenida a tu nueva columna', 'Revisa cada formato desde las pestañas.', 'success'), 400);
+      }
+
+      /* Artículo */
+      const view = document.getElementById('article-view');
+      view.innerHTML = MOCK.article.paragraphs.map(p => '<p>' + p + '</p>').join('');
+
+      /* Edición inline */
+      const editWrap = document.getElementById('article-edit');
+      const ta = document.getElementById('article-ta');
+      function enterEdit() {
+        ta.value = MOCK.article.paragraphs.join('\n\n');
+        view.hidden = true; editWrap.hidden = false;
+        document.getElementById('edit-btn').hidden = true;
+        ta.focus();
+      }
+      function exitEdit() {
+        view.hidden = false; editWrap.hidden = true;
+        document.getElementById('edit-btn').hidden = false;
+      }
+      document.getElementById('edit-btn').addEventListener('click', enterEdit);
+      document.getElementById('cancel-btn').addEventListener('click', exitEdit);
+      document.getElementById('save-btn').addEventListener('click', function () {
+        const parts = ta.value.split(/\n\s*\n/).filter(Boolean);
+        view.innerHTML = parts.map(p => '<p>' + p + '</p>').join('');
+        document.getElementById('word-count').textContent = '~' + ta.value.trim().split(/\s+/).length;
+        exitEdit();
+        T.toast('Cambios guardados', 'El texto de tu columna se actualizó.', 'success');
+      });
+      if (window.location.hash === '#editar') enterEdit();
+
+      /* Podcast simulado */
+      const wave = document.getElementById('wave');
+      const BARS = 42;
+      for (let i = 0; i < BARS; i++) {
+        const s = document.createElement('span');
+        s.style.height = (18 + Math.round(Math.random() * 82)) + '%';
+        wave.appendChild(s);
+      }
+      const playBtn = document.getElementById('play-btn');
+      let playing = false, pos = 0, timer = null;
+      const TOTAL = 392;
+      function tick() {
+        pos++;
+        if (pos >= TOTAL) { stop(); pos = 0; paint(); return; }
+        paint();
+      }
+      function paint() {
+        const m = Math.floor(pos / 60), s = String(pos % 60).padStart(2, '0');
+        document.getElementById('time-now').textContent = m + ':' + s;
+        const lit = Math.round((pos / TOTAL) * BARS);
+        wave.querySelectorAll('span').forEach((b, i) => b.classList.toggle('played', i < lit));
+      }
+      function stop() {
+        playing = false; clearInterval(timer);
+        playBtn.innerHTML = T.icon('play', 20);
+        playBtn.setAttribute('aria-label', 'Reproducir podcast');
+      }
+      playBtn.addEventListener('click', function () {
+        if (playing) { stop(); return; }
+        playing = true;
+        playBtn.innerHTML = T.icon('pause', 20);
+        playBtn.setAttribute('aria-label', 'Pausar podcast');
+        timer = setInterval(tick, 80);
+      });
+
+      /* Video simulado */
+      document.getElementById('video-play').addEventListener('click', function () {
+        T.toast('Reproducción simulada', 'En la app real aquí corre tu reel de 24 segundos.');
+      });
+
+      /* Instagram simulado */
+      document.getElementById('ig-publish').addEventListener('click', function () {
+        const btn = this;
+        btn.classList.add('is-loading');
+        setTimeout(function () {
+          btn.classList.remove('is-loading');
+          btn.outerHTML = '<span class="badge badge--completado">Publicado en Instagram</span>';
+          T.toast('Carrusel publicado', 'Tu post ya está en @parteaguas.mx.', 'success');
+        }, 1600);
+      });
+
+      /* PDF y regenerar */
+      document.getElementById('d-pdf-btn').addEventListener('click', () =>
+        T.toast('PDF descargado', 'reforma-judicial-parteaguas.pdf (simulado)', 'success'));
+      document.getElementById('d-regen').addEventListener('click', () => {
+        window.location.href = 'generando.html';
+      });
+
+      /* Publicar */
+      document.getElementById('confirm-publish').addEventListener('click', function () {
+        T.closeModal(document.getElementById('modal-publish'));
+        document.getElementById('d-badge').innerHTML = T.statusBadge('distribuido');
+        document.getElementById('d-pipeline').innerHTML = T.pipeline('distribuido');
+        const pub = document.getElementById('d-publish');
+        if (pub) pub.outerHTML = '<span class="badge badge--completado">Publicada en web</span>';
+        setTimeout(() => T.openModal('modal-success'), 300);
+      });
+    })();
+  </script>
+</body>
+</html>

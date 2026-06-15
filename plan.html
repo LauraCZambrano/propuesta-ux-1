@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan y facturación — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="config" data-crumb="Plan y facturación">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido">
+      <div class="page-head">
+        <div>
+          <h1>Plan y facturación</h1>
+          <p class="page-sub">Elige el plan que mejor se adapte a tu flujo editorial.</p>
+        </div>
+      </div>
+
+      <!-- Consumo del mes (mejora UX: visibilidad de uso antes de elegir plan) -->
+      <div class="card mb-5">
+        <div class="row-between mb-4">
+          <h2 style="font-size:17px;font-weight:700">Tu consumo de junio</h2>
+          <span class="badge badge--investigado">Plan Profesional</span>
+        </div>
+        <div class="grid-2" style="gap:24px">
+          <div>
+            <div class="row-between" style="font-size:14px"><span class="muted">Columnas generadas</span><strong>6 de 10 incluidas</strong></div>
+            <div class="progress mt-2" role="img" aria-label="6 de 10 columnas usadas"><span style="width:60%"></span></div>
+          </div>
+          <div>
+            <div class="row-between" style="font-size:14px"><span class="muted">Minutos de video</span><strong>4.2 de 15 incluidos</strong></div>
+            <div class="progress mt-2" role="img" aria-label="4.2 de 15 minutos usados"><span style="width:28%"></span></div>
+          </div>
+        </div>
+        <p class="muted mt-4" style="font-size:13px">El consumo extra se cobra al cierre del ciclo: 28 de junio de 2026.</p>
+      </div>
+
+      <div class="lp-grid-3" style="align-items:stretch;padding-top:14px">
+        <article class="plan-card">
+          <p class="plan-name">Esencial</p>
+          <p class="plan-tagline">Para creadores que publican ocasionalmente.</p>
+          <ul class="plan-feats">
+            <li><span data-icon="check" data-icon-size="16"></span> Setup de integración (pago único)</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargo fijo mensual por disponibilidad</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargos adicionales solo por lo que uses</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Columnas, imágenes, audio y video</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Volumen base incluido</li>
+          </ul>
+          <span class="soon" style="display:block">
+            <button class="btn btn-outline btn-block" type="button" aria-disabled="true">Cambiar a Esencial</button>
+            <span class="soon-tip">Próximamente: cambio de plan en línea</span>
+          </span>
+        </article>
+
+        <article class="plan-card popular">
+          <p class="plan-flag plan-flag--current">Tu plan actual</p>
+          <p class="plan-name">Profesional</p>
+          <p class="plan-tagline">Para creadores con ritmo constante de publicación.</p>
+          <ul class="plan-feats">
+            <li><span data-icon="check" data-icon-size="16"></span> Setup de integración (pago único)</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargo fijo mensual por disponibilidad</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargos adicionales solo por lo que uses</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Columnas, imágenes, audio y video</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Volumen ampliado incluido</li>
+          </ul>
+          <button class="btn btn-primary btn-block" type="button" disabled>Este es tu plan</button>
+        </article>
+
+        <article class="plan-card">
+          <p class="plan-name">Media</p>
+          <p class="plan-tagline">Para medios y equipos de contenido.</p>
+          <ul class="plan-feats">
+            <li><span data-icon="check" data-icon-size="16"></span> Setup de integración (pago único)</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargo fijo mensual por disponibilidad</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Cargos adicionales solo por lo que uses</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Columnas, imágenes, audio y video</li>
+            <li><span data-icon="check" data-icon-size="16"></span> Volumen alto + soporte dedicado</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" onclick="TARIMAH.toast('Mensaje enviado', 'El equipo de ventas te contactará hoy mismo (simulado).', 'success')">Contactar a ventas</button>
+        </article>
+      </div>
+
+      <p class="tc muted mt-6" style="font-size:14px">¿Dudas sobre qué plan elegir? <a href="mailto:hola@tarimah.ai" style="color:var(--st-investigado)">Escríbenos →</a></p>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

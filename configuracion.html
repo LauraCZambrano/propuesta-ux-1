@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="config" data-crumb="Configuración">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido">
+      <div class="page-head">
+        <div>
+          <h1>Configuración</h1>
+          <p class="page-sub">Tu marca, tu estilo y tus canales. Todo lo que la IA usa para sonar como tú.</p>
+        </div>
+      </div>
+
+      <div data-tabs>
+        <div class="tabs" role="tablist" aria-label="Secciones de configuración">
+          <button class="tab" role="tab" id="t-marca" aria-controls="p-marca" aria-selected="true">Marca</button>
+          <button class="tab" role="tab" id="t-estilo" aria-controls="p-estilo" aria-selected="false" tabindex="-1">Estilo editorial</button>
+          <button class="tab" role="tab" id="t-voz" aria-controls="p-voz" aria-selected="false" tabindex="-1">Voz</button>
+          <button class="tab" role="tab" id="t-canales" aria-controls="p-canales" aria-selected="false" tabindex="-1">Canales</button>
+          <button class="tab" role="tab" id="t-avanzado" aria-controls="p-avanzado" aria-selected="false" tabindex="-1">Avanzado</button>
+        </div>
+
+        <!-- Marca -->
+        <section class="tab-panel" id="p-marca" role="tabpanel" aria-labelledby="t-marca">
+          <div class="card" style="max-width:640px">
+            <div class="field">
+              <label for="cfg-show">Nombre del show o medio</label>
+              <input class="input" type="text" id="cfg-show" value="Parteaguas">
+              <p class="hint">Aparece en tus PDFs, podcast y materiales generados.</p>
+            </div>
+            <div class="field">
+              <label>Logo actual</label>
+              <div class="dz-preview">
+                <img src="assets/tarimah-logo.png" alt="Logo actual de Parteaguas" style="background:#fff;padding:6px">
+                <span class="muted">logo-parteaguas.png</span>
+                <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Cambiar logo', 'En la maqueta el cambio de logo es simulado.')">Cambiar</button>
+              </div>
+            </div>
+            <div class="field">
+              <label id="cfg-c1-lbl">Colores de marca</label>
+              <div class="row" role="group" aria-labelledby="cfg-c1-lbl">
+                <span class="row" style="gap:8px"><button class="swatch" type="button" style="background:#0056d3" aria-pressed="true" aria-label="Color principal #0056d3"></button><span class="muted" style="font-size:13px">Principal #0056d3</span></span>
+                <span class="row" style="gap:8px"><button class="swatch" type="button" style="background:#c1db83" aria-pressed="true" aria-label="Color secundario #c1db83"></button><span class="muted" style="font-size:13px">Secundario #c1db83</span></span>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="TARIMAH.toast('Cambios guardados', 'Tu marca se actualizó en todos los formatos.', 'success')">Guardar cambios</button>
+          </div>
+        </section>
+
+        <!-- Estilo editorial -->
+        <section class="tab-panel" id="p-estilo" role="tabpanel" aria-labelledby="t-estilo" hidden>
+          <div class="card" style="max-width:640px">
+            <div class="field">
+              <label for="cfg-tone">Tono de tu contenido</label>
+              <select class="input" id="cfg-tone">
+                <option>Formal y académico</option>
+                <option selected>Conversacional</option>
+                <option>Satírico / crítico</option>
+                <option>Narrativo / literario</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfg-audience">Tu audiencia principal</label>
+              <textarea class="input" id="cfg-audience" rows="3">Profesionales de 30-50 años interesados en política y economía de México, que leen en el transporte y comparten en redes.</textarea>
+            </div>
+            <div class="field">
+              <label for="cfg-topics">Temas que cubres</label>
+              <textarea class="input" id="cfg-topics" rows="2">Política nacional, economía, medios y libertad de prensa.</textarea>
+            </div>
+            <div class="field">
+              <label for="cfg-structure">Estructura de tus columnas</label>
+              <textarea class="input" id="cfg-structure" rows="3">Abro con una anécdota o dato sorprendente, desarrollo el argumento en 3 puntos y cierro con una pregunta incómoda.</textarea>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="TARIMAH.toast('Estilo actualizado', 'Las próximas columnas usarán este perfil.', 'success')">Guardar cambios</button>
+          </div>
+        </section>
+
+        <!-- Voz -->
+        <section class="tab-panel" id="p-voz" role="tabpanel" aria-labelledby="t-voz" hidden>
+          <div style="max-width:640px">
+            <p class="muted mb-4" style="font-size:14.5px">Voz actual de tu podcast: <strong style="color:var(--text)">Valentina — cálida y cercana</strong></p>
+            <div class="voice-grid" id="voice-grid"></div>
+            <span class="soon" style="display:inline-block;margin-top:16px">
+              <button class="btn btn-outline btn-sm" type="button" aria-disabled="true"><span data-icon="mic" data-icon-size="16"></span> Clonar mi propia voz</button>
+              <span class="soon-tip">Próximamente: con 5 minutos de audio</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Canales -->
+        <section class="tab-panel" id="p-canales" role="tabpanel" aria-labelledby="t-canales" hidden>
+          <div class="stack-sm" style="max-width:640px">
+            <div class="channel-card">
+              <span class="ch-icon" data-icon="instagram" data-icon-size="22"></span>
+              <div class="ch-body">
+                <h3>Instagram <span class="badge badge--completado">Conectado</span></h3>
+                <p>@parteaguas.mx · carruseles automáticos al publicar.</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Canal desconectado', 'Instagram dejó de recibir tus publicaciones.')">Desconectar</button>
+            </div>
+            <div class="channel-card">
+              <span class="ch-icon" data-icon="mail" data-icon-size="22"></span>
+              <div class="ch-body">
+                <h3>Gmail <span class="badge badge--neutral" id="gm-badge">No conectado</span></h3>
+                <p>Envía tu newsletter a tus suscriptores desde tu cuenta.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="gm-connect"><span class="spinner" aria-hidden="true"></span><span class="btn-label">Conectar con Google</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Avanzado -->
+        <section class="tab-panel" id="p-avanzado" role="tabpanel" aria-labelledby="t-avanzado" hidden>
+          <div class="card" style="max-width:640px">
+            <h2 style="font-size:17px;font-weight:700;margin-bottom:4px">Ejemplos de tu escritura</h2>
+            <p class="muted" style="font-size:14px;margin-bottom:12px">2 columnas cargadas. Cuantos más ejemplos, más preciso tu estilo.</p>
+            <div class="row mb-4">
+              <span class="chip"><span data-icon="file-text" data-icon-size="14"></span> columna-elecciones.txt</span>
+              <span class="chip"><span data-icon="file-text" data-icon-size="14"></span> columna-medios.txt</span>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Agregar ejemplo', 'En la maqueta la carga es simulada.')"><span data-icon="plus" data-icon-size="15"></span> Agregar</button>
+            </div>
+            <hr class="divider">
+            <h2 style="font-size:17px;font-weight:700;margin-bottom:4px">Referencia visual</h2>
+            <p class="muted" style="font-size:14px;margin-bottom:12px">La IA usa esta imagen como guía estética para tus visuales.</p>
+            <div class="dz-preview mb-4">
+              <svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="Imagen de referencia actual"><rect width="56" height="56" rx="8" fill="#efece5"/><circle cx="20" cy="22" r="9" fill="#0056d3"/><rect x="32" y="14" width="14" height="28" fill="#d82d05"/><rect x="8" y="40" width="40" height="6" fill="#303030"/></svg>
+              <span class="muted">referencia-editorial.jpg</span>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="TARIMAH.toast('Cambiar referencia', 'En la maqueta el cambio es simulado.')">Cambiar</button>
+            </div>
+            <hr class="divider">
+            <div class="field">
+              <label for="cfg-mood">Estética de tus imágenes</label>
+              <select class="input" id="cfg-mood" style="max-width:280px">
+                <option selected>Editorial minimalista</option>
+                <option>Expresiva y colorida</option>
+                <option>Fotográfica documental</option>
+                <option>Ilustración de prensa</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="TARIMAH.toast('Preferencias guardadas', 'Se aplicarán en la próxima generación.', 'success')">Guardar cambios</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      /* Catálogo de voces (Valentina seleccionada) */
+      const vg = document.getElementById('voice-grid');
+      MOCK.voices.forEach(function (v) {
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'voice-card';
+        card.setAttribute('aria-pressed', v.id === 'valentina' ? 'true' : 'false');
+        card.innerHTML = '<span class="vc-name">' + v.name + '</span><br><span class="vc-desc">' + v.desc + '</span>' +
+          '<span class="vc-play" role="button" tabindex="0" aria-label="Escuchar muestra de ' + v.name + '">' + T.icon('play', 13) + '</span>';
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('.vc-play')) {
+            T.toast('Reproduciendo muestra', 'Voz de ' + v.name + '.');
+            return;
+          }
+          vg.querySelectorAll('.voice-card').forEach(c => c.setAttribute('aria-pressed', 'false'));
+          card.setAttribute('aria-pressed', 'true');
+          T.toast('Voz actualizada', 'Tus próximos podcasts usarán la voz de ' + v.name + '.', 'success');
+        });
+        vg.appendChild(card);
+      });
+
+      /* Conectar Gmail simulado */
+      document.getElementById('gm-connect').addEventListener('click', function () {
+        const btn = this;
+        btn.classList.add('is-loading');
+        btn.querySelector('.btn-label').textContent = 'Conectando…';
+        setTimeout(function () {
+          btn.remove();
+          const badge = document.getElementById('gm-badge');
+          badge.textContent = 'Conectado';
+          badge.className = 'badge badge--completado';
+          T.toast('Gmail conectado', 'Tu newsletter saldrá desde tu cuenta.', 'success');
+        }, 1400);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva columna — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-dark has-shell" data-shell data-active="nueva" data-crumb="Nueva columna">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell-main">
+    <main class="page" id="contenido">
+      <div class="chat-wrap">
+
+        <!-- Sugerencias del día -->
+        <section class="card" id="ideas-card" aria-labelledby="ideas-title" style="margin-bottom:24px">
+          <div class="row-between">
+            <div>
+              <h2 id="ideas-title" style="font-size:19px;font-weight:900" aria-live="polite"></h2>
+              <p class="card-sub" id="ideas-date"></p>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="ideas-toggle" aria-expanded="true" aria-controls="ideas-body">
+              Contraer <span data-icon="chevron-down" data-icon-size="15"></span>
+            </button>
+          </div>
+          <div class="lp-grid-3 mt-4" id="ideas-body" style="gap:12px"></div>
+        </section>
+
+        <!-- Encabezado central (estado inicial) -->
+        <div class="tc" id="chat-hero" style="margin:auto 0 24px">
+          <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900">¿Tienes otra idea?</h1>
+          <p class="muted mt-2">Cuéntamela aquí abajo, o elige una de las propuestas de arriba para empezar.</p>
+        </div>
+
+        <!-- Conversación -->
+        <div class="chat-thread" id="thread" aria-live="polite" style="display:none"></div>
+
+        <!-- Botón investigar (aparece tras la respuesta) -->
+        <div class="tc" id="research-wrap" style="display:none;margin-bottom:16px">
+          <button class="btn btn-primary" type="button" id="research-btn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="btn-label"><span data-icon="search" data-icon-size="16"></span> Investigar y crear columna</span>
+          </button>
+          <p class="muted mt-2" style="font-size:13px">Generaremos columna, podcast, imágenes, video y PDF con tu estilo.</p>
+        </div>
+
+        <!-- Compositor -->
+        <div class="composer">
+          <div class="row" id="attach-row" style="gap:8px;margin-bottom:4px"></div>
+          <label class="sr-only" for="prompt">Escribe tu tema</label>
+          <textarea id="prompt" placeholder="¿Sobre qué quieres escribir hoy?" rows="2"></textarea>
+          <div class="composer-bar">
+            <button class="icon-btn" type="button" data-attach="imagen" aria-label="Adjuntar imagen" title="Imagen (PNG, JPG · máx 5 MB)"><span data-icon="image" data-icon-size="17"></span></button>
+            <button class="icon-btn" type="button" data-attach="documento" aria-label="Adjuntar documento" title="Documento (PDF, DOCX · máx 10 MB)"><span data-icon="paperclip" data-icon-size="17"></span></button>
+            <button class="icon-btn" type="button" data-attach="audio" aria-label="Adjuntar audio" title="Audio (MP3, WAV · máx 10 MB)"><span data-icon="mic" data-icon-size="17"></span></button>
+            <button class="send" type="button" id="send-btn" aria-label="Enviar mensaje" disabled><span data-icon="send" data-icon-size="17"></span></button>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos -->
+        <div class="chip-row" id="chips">
+          <button class="chip" type="button" data-fill="Investigar sobre "><span data-icon="search" data-icon-size="14"></span> Investigar sobre…</button>
+          <button class="chip" type="button" data-fill="Analizar este documento: "><span data-icon="file-text" data-icon-size="14"></span> Analizar este documento…</button>
+          <button class="chip" type="button" data-fill="La noticia del día es "><span data-icon="zap" data-icon-size="14"></span> Noticia del día…</button>
+          <button class="chip" type="button" data-fill="Quiero un borrador de columna sobre "><span data-icon="pen" data-icon-size="14"></span> Borrador de columna…</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      const user = T.currentUser();
+
+      /* Saludo según hora + fecha actual */
+      const h = new Date().getHours();
+      const saludo = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+      document.getElementById('ideas-title').textContent = saludo + ', ' + user.name.split(' ')[0] + ' — aquí los temas de hoy';
+      const fecha = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('ideas-date').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1) + ' · Personalizados para tu perfil editorial';
+
+      /* Tarjetas de sugerencias */
+      const body = document.getElementById('ideas-body');
+      MOCK.suggestions.forEach(function (s) {
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'idea-card';
+        card.innerHTML =
+          '<span class="idea-meta"><span class="badge badge--investigado badge--plain">' + s.category + '</span>' +
+          '<span class="muted" style="font-size:12px">' + s.relevance + '</span></span>' +
+          '<h3>' + s.title + '</h3><p>' + s.summary + '</p>' +
+          '<span class="idea-cta">Usar este tema ' + T.icon('arrow-right', 13) + '</span>';
+        card.addEventListener('click', function () {
+          prompt.value = s.title;
+          prompt.dispatchEvent(new Event('input'));
+          prompt.focus();
+          T.toast('Tema cargado', 'Ajústalo si quieres y presiona enviar.');
+        });
+        body.appendChild(card);
+      });
+
+      /* Colapsar sugerencias */
+      const toggle = document.getElementById('ideas-toggle');
+      toggle.addEventListener('click', function () {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        body.style.display = open ? 'none' : '';
+        toggle.innerHTML = (open ? 'Ver ideas ' : 'Contraer ') + T.icon('chevron-down', 15);
+      });
+
+      /* Compositor */
+      const prompt = document.getElementById('prompt');
+      const send = document.getElementById('send-btn');
+      const thread = document.getElementById('thread');
+      prompt.addEventListener('input', function () {
+        send.disabled = prompt.value.trim().length === 0;
+        prompt.style.height = 'auto';
+        prompt.style.height = Math.min(prompt.scrollHeight, 160) + 'px';
+      });
+      prompt.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!send.disabled) send.click(); }
+      });
+
+      /* Chips de acceso rápido */
+      document.querySelectorAll('[data-fill]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          prompt.value = chip.getAttribute('data-fill');
+          prompt.dispatchEvent(new Event('input'));
+          prompt.focus();
+          prompt.setSelectionRange(prompt.value.length, prompt.value.length);
+        });
+      });
+
+      /* Adjuntos simulados */
+      const FAKE_FILES = { imagen: 'grafica-tipo-cambio.png', documento: 'informe-reforma.pdf', audio: 'nota-de-voz-02-14.mp3' };
+      const FAKE_ICONS = { imagen: 'image', documento: 'file-text', audio: 'music' };
+      document.querySelectorAll('[data-attach]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const kind = btn.getAttribute('data-attach');
+          const row = document.getElementById('attach-row');
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = T.icon(FAKE_ICONS[kind], 14) + ' ' + FAKE_FILES[kind] +
+            ' <button type="button" aria-label="Quitar adjunto" style="border:none;background:none;cursor:pointer;color:inherit;display:inline-flex;padding:0">' + T.icon('x', 13) + '</button>';
+          chip.querySelector('button').addEventListener('click', () => chip.remove());
+          row.appendChild(chip);
+          T.toast('Adjunto agregado', 'En la maqueta los archivos son de ejemplo (' + kind + ').');
+          send.disabled = false;
+        });
+      });
+
+      /* Flujo de chat simulado */
+      function bubble(text, who) {
+        const row = document.createElement('div');
+        row.className = 'bubble-row';
+        if (who === 'ai') {
+          row.innerHTML = '<span class="avatar" aria-hidden="true">T</span>';
+          const b = document.createElement('div');
+          b.className = 'bubble bubble--ai';
+          b.innerHTML = text;
+          row.appendChild(b);
+        } else {
+          row.style.justifyContent = 'flex-end';
+          const b = document.createElement('div');
+          b.className = 'bubble bubble--user';
+          b.textContent = text;
+          row.appendChild(b);
+        }
+        thread.appendChild(row);
+        row.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        return row;
+      }
+
+      let replied = false;
+      send.addEventListener('click', function () {
+        const text = prompt.value.trim() || 'Adjunto para analizar';
+        document.getElementById('chat-hero').style.display = 'none';
+        document.getElementById('chips').style.display = 'none';
+        document.getElementById('ideas-body').style.display = 'none';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = 'Ver ideas ' + T.icon('chevron-down', 15);
+        thread.style.display = '';
+
+        const attachments = Array.from(document.querySelectorAll('#attach-row .chip')).map(c => c.textContent.trim());
+        bubble(text + (attachments.length ? ' (adjuntos: ' + attachments.join(', ') + ')' : ''), 'user');
+        document.getElementById('attach-row').innerHTML = '';
+        prompt.value = ''; prompt.dispatchEvent(new Event('input'));
+
+        const typingRow = bubble('<span class="typing" aria-label="TarimaH está escribiendo"><span></span><span></span><span></span></span>', 'ai');
+        setTimeout(function () {
+          typingRow.remove();
+          bubble('Buen ángulo. Encontré tres hilos interesantes: el contraste entre la cobertura nacional y la regional, los datos del último trimestre y dos voces expertas que podrían anclar el argumento.<br><br>¿Quieres que investigue a fondo y prepare tu columna con podcast, imágenes y video, o prefieres afinar el enfoque primero?', 'ai');
+          if (!replied) {
+            document.getElementById('research-wrap').style.display = '';
+            replied = true;
+          }
+        }, 1600);
+      });
+
+      /* Investigar → pantalla de generación */
+      document.getElementById('research-btn').addEventListener('click', function () {
+        this.classList.add('is-loading');
+        this.querySelector('.btn-label').textContent = 'Preparando investigación…';
+        setTimeout(() => { window.location.href = 'generando.html'; }, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

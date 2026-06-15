@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configura tu perfil editorial — TarimaH</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="theme-light">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="onb-shell">
+    <aside class="onb-side" aria-label="Progreso del onboarding">
+      <a href="index.html" aria-label="TarimaH">
+        <img class="logo-img logo-img--invert" src="assets/tarimah-logo.png" alt="TarimaH">
+      </a>
+      <ol class="onb-steps" id="side-steps">
+        <li data-step="1"><span class="step-dot">1</span> Tu marca</li>
+        <li data-step="2"><span class="step-dot">2</span> ¿Cómo escribes?</li>
+        <li data-step="3"><span class="step-dot">3</span> Personalización</li>
+        <li data-step="4"><span class="step-dot">4</span> Canales</li>
+        <li data-step="5"><span class="step-dot">5</span> ¡Listo!</li>
+      </ol>
+      <p class="onb-help">¿Atorada con algo?<br><a href="mailto:soporte@tarimah.ai">Escríbenos a soporte</a></p>
+    </aside>
+
+    <div class="onb-main">
+      <div class="onb-dots" id="onb-dots" aria-hidden="true">
+        <span class="on"></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <main class="onb-content" id="contenido">
+
+        <!-- PASO 1: Tu marca -->
+        <section class="onb-step" data-step="1" aria-labelledby="h-step1">
+          <h1 id="h-step1" tabindex="-1">Cuéntanos sobre tu marca</h1>
+          <p class="onb-sub">Esta información aparecerá en tus PDFs, imágenes y materiales generados.</p>
+
+          <div class="field" id="f-show">
+            <label for="show-name">Nombre del show o medio</label>
+            <input class="input" type="text" id="show-name" placeholder="Ej: El Diario de Ana, Parteaguas, La Columna Semanal">
+            <p class="hint">Este nombre aparecerá en tus PDFs y materiales generados.</p>
+            <p class="error-msg" role="alert">Escribe el nombre de tu show o medio.</p>
+          </div>
+
+          <div class="field">
+            <label for="logo-file">Tu logo <span class="muted" style="font-weight:400">(opcional)</span></label>
+            <label class="dropzone" id="logo-dz" for="logo-file">
+              <span class="dz-icon" data-icon="upload" data-icon-size="24"></span>
+              Arrastra tu logo aquí o haz clic para seleccionar
+              <span class="dz-note">PNG o SVG recomendado. Fondo transparente ideal.</span>
+              <input type="file" id="logo-file" accept="image/*">
+            </label>
+            <div class="dz-preview" id="logo-preview" hidden>
+              <img id="logo-img" alt="Vista previa de tu logo">
+              <span class="muted" id="logo-name"></span>
+              <button class="icon-btn icon-btn--danger" type="button" id="logo-clear" aria-label="Quitar logo"><span data-icon="x" data-icon-size="16"></span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="lbl-c1">Color principal de tu marca</label>
+            <div class="swatches" role="group" aria-labelledby="lbl-c1" id="sw-primary"></div>
+          </div>
+          <div class="field">
+            <label id="lbl-c2">Color secundario</label>
+            <div class="swatches" role="group" aria-labelledby="lbl-c2" id="sw-secondary"></div>
+          </div>
+        </section>
+
+        <!-- PASO 2: ¿Cómo escribes? -->
+        <section class="onb-step" data-step="2" aria-labelledby="h-step2" hidden>
+          <h1 id="h-step2" tabindex="-1">¿Cómo escribes?</h1>
+          <p class="onb-sub">Estas respuestas le enseñan a la IA a escribir con tu voz. Tómate tu tiempo — esto es lo más importante del setup.</p>
+
+          <span class="q-counter" id="q-counter">Pregunta 1 de 6</span>
+          <div class="progress mb-5" aria-hidden="true"><span id="q-progress" style="width:17%"></span></div>
+
+          <div class="q-block" data-q="0">
+            <div class="field">
+              <label for="q-audience" style="font-size:17px">¿Quién es tu audiencia principal?</label>
+              <textarea class="input" id="q-audience" rows="4" placeholder="Ej: Profesionales de 30-50 años interesados en política económica de México…"></textarea>
+            </div>
+          </div>
+
+          <div class="q-block" data-q="1" hidden>
+            <fieldset style="border:none;padding:0;margin:0">
+              <legend style="font-weight:700;font-size:17px;padding:0;margin-bottom:12px">¿Cuál es el tono de tu contenido?</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="tone" value="Formal y académico">
+                  <span class="choice-title">Formal y académico</span>
+                  <span class="choice-desc">Lenguaje técnico, referencias, estructura rigurosa.</span></label>
+                <label class="choice"><input type="radio" name="tone" value="Conversacional">
+                  <span class="choice-title">Conversacional</span>
+                  <span class="choice-desc">Cercano, directo, como hablarle a un amigo inteligente.</span></label>
+                <label class="choice"><input type="radio" name="tone" value="Satírico / crítico">
+                  <span class="choice-title">Satírico / crítico</span>
+                  <span class="choice-desc">Ironía, humor inteligente, cuestionamiento.</span></label>
+                <label class="choice"><input type="radio" name="tone" value="Narrativo / literario">
+                  <span class="choice-title">Narrativo / literario</span>
+                  <span class="choice-desc">Storytelling, metáforas, ritmo cuidado.</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="q-block" data-q="2" hidden>
+            <div class="field">
+              <label for="q-topics" style="font-size:17px">¿Qué temas cubres principalmente?</label>
+              <textarea class="input" id="q-topics" rows="4" placeholder="Ej: Política, economía, tecnología, cultura pop, derechos humanos…"></textarea>
+            </div>
+          </div>
+
+          <div class="q-block" data-q="3" hidden>
+            <div class="field">
+              <label for="q-phrases" style="font-size:17px">¿Tienes muletillas o frases características?</label>
+              <textarea class="input" id="q-phrases" rows="4" placeholder="Ej: Suelo empezar con una pregunta retórica. Uso mucho los dos puntos para crear suspenso…"></textarea>
+            </div>
+          </div>
+
+          <div class="q-block" data-q="4" hidden>
+            <div class="field">
+              <label for="q-structure" style="font-size:17px">¿Cómo estructuras tus columnas?</label>
+              <textarea class="input" id="q-structure" rows="4" placeholder="Ej: Siempre abro con una anécdota o dato sorprendente, luego desarrollo el argumento en 3 puntos…"></textarea>
+            </div>
+          </div>
+
+          <div class="q-block" data-q="5" hidden>
+            <div class="field">
+              <label for="q-feeling" style="font-size:17px">¿Qué quieres que tu audiencia sienta al terminar de leer?</label>
+              <textarea class="input" id="q-feeling" rows="4" placeholder="Ej: Que aprendieron algo que no sabían, que tienen una perspectiva nueva…"></textarea>
+            </div>
+          </div>
+
+          <p class="error-msg" id="q-error" role="alert" style="display:none;color:var(--red);font-size:14px">Responde esta pregunta para continuar — es la materia prima de tu estilo.</p>
+        </section>
+
+        <!-- PASO 3: Personalización -->
+        <section class="onb-step" data-step="3" aria-labelledby="h-step3" hidden>
+          <h1 id="h-step3" tabindex="-1">Personaliza tu experiencia</h1>
+          <p class="onb-sub">Este paso es completamente opcional. Puedes llenarlo ahora o más adelante desde tu configuración.</p>
+
+          <div class="tip-banner"><span data-icon="sparkles"></span><span>Este paso es opcional. Puedes saltarlo ahora y completarlo después desde <strong>Configuración → Personalización avanzada</strong>.</span></div>
+
+          <h2 style="font-size:19px;margin-top:24px">Ejemplos de tu escritura</h2>
+          <p class="muted" style="font-size:14.5px;margin:4px 0 14px">Pega entre 1 y 3 columnas propias. La IA las analizará para capturar mejor tu voz y estilo.</p>
+          <div class="stack-sm" id="samples">
+            <textarea class="input" rows="5" placeholder="Pega aquí tu Columna 1…" aria-label="Columna de ejemplo 1"></textarea>
+          </div>
+          <button class="btn btn-ghost btn-sm mt-2" type="button" id="add-sample"><span data-icon="plus" data-icon-size="16"></span> Agregar otra columna</button>
+
+          <hr class="divider">
+
+          <h2 style="font-size:19px">Tu voz</h2>
+          <p class="muted" style="font-size:14.5px;margin:4px 0 14px">Elige cómo sonará tu podcast. Puedes cambiarlo después desde Configuración.</p>
+          <div class="voice-grid" id="voice-grid"></div>
+          <span class="soon" style="display:inline-block;margin-top:14px">
+            <button class="btn btn-outline btn-sm" type="button" aria-disabled="true"><span data-icon="mic" data-icon-size="16"></span> Grabar mi propia voz</button>
+            <span class="soon-tip">Próximamente: clona tu voz con 5 minutos de audio</span>
+          </span>
+
+          <hr class="divider">
+
+          <h2 style="font-size:19px">Estilo visual de tus imágenes</h2>
+          <p class="muted" style="font-size:14.5px;margin:4px 0 14px">Sube una imagen cuyo estilo quieras replicar. La IA la usará como referencia estética.</p>
+          <label class="dropzone" id="ref-dz" for="ref-file">
+            <span class="dz-icon" data-icon="image" data-icon-size="24"></span>
+            Arrastra una imagen aquí o haz clic para seleccionar
+            <span class="dz-note">JPG, PNG o WEBP. Máximo 10 MB.</span>
+            <input type="file" id="ref-file" accept="image/*">
+          </label>
+          <div class="dz-preview" id="ref-preview" hidden>
+            <img id="ref-img" alt="Vista previa de la imagen de referencia">
+            <span class="muted" id="ref-name"></span>
+            <button class="icon-btn icon-btn--danger" type="button" id="ref-clear" aria-label="Quitar imagen"><span data-icon="x" data-icon-size="16"></span></button>
+          </div>
+          <div class="tip-banner"><span data-icon="sparkles"></span><span>Puede ser una ilustración, fotografía editorial o portada de revista cuya paleta te inspire. No tiene que ser tuya.</span></div>
+
+          <p class="tc mt-4"><a href="#" id="skip-3" style="color:var(--text-muted);font-size:14.5px">Saltar este paso →</a></p>
+        </section>
+
+        <!-- PASO 4: Canales -->
+        <section class="onb-step" data-step="4" aria-labelledby="h-step4" hidden>
+          <h1 id="h-step4" tabindex="-1">Conecta tus canales de publicación</h1>
+          <p class="onb-sub">Este paso es opcional — puedes conectarlos ahora o en cualquier momento desde <strong>Configuración → Canales</strong>.</p>
+
+          <div class="stack-sm">
+            <div class="channel-card">
+              <span class="ch-icon" data-icon="instagram" data-icon-size="22"></span>
+              <div class="ch-body">
+                <h3>Instagram <span class="badge badge--neutral" id="ig-badge">No conectado</span></h3>
+                <p>Publica carruseles automáticamente en tu cuenta.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="ig-connect">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label">Conectar con Meta</span>
+              </button>
+            </div>
+            <div class="channel-card">
+              <span class="ch-icon" data-icon="mail" data-icon-size="22"></span>
+              <div class="ch-body">
+                <h3>Gmail <span class="badge badge--neutral" id="gm-badge">No conectado</span></h3>
+                <p>Envía tu newsletter a tus suscriptores desde tu cuenta de Gmail.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="gm-connect">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label">Conectar con Google</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="tc mt-5"><a href="#" id="skip-4" style="color:var(--text-muted);font-size:14.5px">Saltar este paso →</a></p>
+        </section>
+
+        <!-- PASO 5: Listo -->
+        <section class="onb-step" data-step="5" aria-labelledby="h-step5" hidden>
+          <div class="tc">
+            <div class="modal-icon modal-icon--ok" style="margin:0 auto 16px;width:64px;height:64px"><span data-icon="check" data-icon-size="30"></span></div>
+            <h1 id="h-step5" tabindex="-1">Todo listo.</h1>
+            <p class="onb-sub" style="margin-bottom:24px">Tu primera columna te está esperando. Puedes editar cualquier dato desde tu panel de configuración.</p>
+          </div>
+
+          <div class="card" style="max-width:520px;margin:0 auto">
+            <div class="stack-sm" id="summary"></div>
+          </div>
+
+          <p class="tc mt-6">
+            <a class="btn btn-primary btn-lg" href="nueva-columna.html">Crear mi primera columna <span data-icon="arrow-right" data-icon-size="18"></span></a>
+          </p>
+        </section>
+      </main>
+
+      <footer class="onb-footer">
+        <button class="btn btn-ghost" type="button" id="btn-back" hidden><span data-icon="arrow-left" data-icon-size="16"></span> Atrás</button>
+        <span class="grow"></span>
+        <button class="btn btn-primary" type="button" id="btn-next">Continuar <span data-icon="arrow-right" data-icon-size="16"></span></button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/mock-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const T = TARIMAH;
+      const state = {
+        step: 1, q: 0,
+        primary: '#0056d3', secondary: '#c1db83',
+        tone: '', voice: '', channels: []
+      };
+      const TOTAL_Q = 6;
+      const COLORS = ['#0056d3', '#d82d05', '#c1db83', '#303030', '#7c3aed', '#059669', '#d97706', '#db2777'];
+
+      /* Swatches de color */
+      function buildSwatches(rootId, key) {
+        const root = document.getElementById(rootId);
+        COLORS.forEach(function (hex) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'swatch';
+          b.style.background = hex;
+          b.setAttribute('aria-label', 'Color ' + hex);
+          b.setAttribute('aria-pressed', state[key] === hex ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            state[key] = hex;
+            root.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
+            b.setAttribute('aria-pressed', 'true');
+            root.querySelector('.swatch-hex').value = hex;
+          });
+          root.appendChild(b);
+        });
+        const hexIn = document.createElement('input');
+        hexIn.className = 'input swatch-hex';
+        hexIn.value = state[key];
+        hexIn.setAttribute('aria-label', 'Código hexadecimal');
+        hexIn.addEventListener('input', function () {
+          if (/^#[0-9a-fA-F]{6}$/.test(hexIn.value)) {
+            state[key] = hexIn.value;
+            root.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', 'false'));
+          }
+        });
+        root.appendChild(hexIn);
+      }
+      buildSwatches('sw-primary', 'primary');
+      buildSwatches('sw-secondary', 'secondary');
+
+      /* Dropzones con vista previa */
+      function wireDropzone(dzId, fileId, prevId, imgId, nameId, clearId) {
+        const dz = document.getElementById(dzId), file = document.getElementById(fileId);
+        const prev = document.getElementById(prevId), img = document.getElementById(imgId);
+        const nameEl = document.getElementById(nameId);
+        file.addEventListener('change', function () {
+          const f = file.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = e => { img.src = e.target.result; };
+          reader.readAsDataURL(f);
+          nameEl.textContent = f.name;
+          prev.hidden = false; dz.hidden = true;
+        });
+        ['dragover', 'dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+          e.preventDefault();
+          dz.classList.toggle('is-drag', ev === 'dragover');
+          if (ev === 'drop' && e.dataTransfer.files.length) {
+            file.files = e.dataTransfer.files;
+            file.dispatchEvent(new Event('change'));
+          }
+        }));
+        document.getElementById(clearId).addEventListener('click', function () {
+          file.value = ''; prev.hidden = true; dz.hidden = false;
+        });
+      }
+      wireDropzone('logo-dz', 'logo-file', 'logo-preview', 'logo-img', 'logo-name', 'logo-clear');
+      wireDropzone('ref-dz', 'ref-file', 'ref-preview', 'ref-img', 'ref-name', 'ref-clear');
+
+      /* Ejemplos de escritura: agregar hasta 3 */
+      document.getElementById('add-sample').addEventListener('click', function () {
+        const wrap = document.getElementById('samples');
+        const n = wrap.children.length + 1;
+        if (n > 3) { T.toast('Máximo alcanzado', 'Con 3 columnas es suficiente para aprender tu estilo.'); return; }
+        const ta = document.createElement('textarea');
+        ta.className = 'input'; ta.rows = 5;
+        ta.placeholder = 'Pega aquí tu Columna ' + n + '…';
+        ta.setAttribute('aria-label', 'Columna de ejemplo ' + n);
+        wrap.appendChild(ta); ta.focus();
+        if (n === 3) this.hidden = true;
+      });
+
+      /* Catálogo de voces */
+      const vg = document.getElementById('voice-grid');
+      MOCK.voices.forEach(function (v) {
+        const card = document.createElement('button');
+        card.type = 'button'; card.className = 'voice-card';
+        card.setAttribute('aria-pressed', 'false');
+        card.innerHTML = '<span class="vc-name">' + v.name + '</span><br><span class="vc-desc">' + v.desc + '</span>' +
+          '<span class="vc-play" role="button" aria-label="Escuchar muestra de ' + v.name + '" tabindex="0">' + T.icon('play', 13) + '</span>';
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('.vc-play')) {
+            const p = card.querySelector('.vc-play');
+            p.innerHTML = T.icon('pause', 13);
+            T.toast('Reproduciendo muestra', 'Voz de ' + v.name + ' — ' + v.desc.toLowerCase() + '.');
+            setTimeout(() => { p.innerHTML = T.icon('play', 13); }, 2500);
+            return;
+          }
+          vg.querySelectorAll('.voice-card').forEach(c => c.setAttribute('aria-pressed', 'false'));
+          card.setAttribute('aria-pressed', 'true');
+          state.voice = v.name + ' — ' + v.desc.toLowerCase();
+        });
+        vg.appendChild(card);
+      });
+
+      /* Canales simulados */
+      function wireChannel(btnId, badgeId, label) {
+        const btn = document.getElementById(btnId), badge = document.getElementById(badgeId);
+        btn.addEventListener('click', function () {
+          btn.classList.add('is-loading');
+          btn.querySelector('.btn-label').textContent = 'Conectando…';
+          setTimeout(function () {
+            btn.remove();
+            badge.textContent = 'Conectado';
+            badge.className = 'badge badge--completado';
+            state.channels.push(label);
+            T.toast('Canal conectado', label + ' quedó vinculado a tu cuenta.', 'success');
+          }, 1400);
+        });
+      }
+      wireChannel('ig-connect', 'ig-badge', 'Instagram');
+      wireChannel('gm-connect', 'gm-badge', 'Gmail');
+
+      /* Navegación del wizard */
+      const back = document.getElementById('btn-back'), next = document.getElementById('btn-next');
+
+      function showQuestion() {
+        document.querySelectorAll('.q-block').forEach(q => { q.hidden = parseInt(q.dataset.q, 10) !== state.q; });
+        document.getElementById('q-counter').textContent = 'Pregunta ' + (state.q + 1) + ' de ' + TOTAL_Q;
+        document.getElementById('q-progress').style.width = Math.round(((state.q + 1) / TOTAL_Q) * 100) + '%';
+        document.getElementById('q-error').style.display = 'none';
+        const block = document.querySelector('.q-block[data-q="' + state.q + '"]');
+        const input = block.querySelector('textarea, input');
+        if (input) input.focus();
+      }
+
+      function questionAnswered() {
+        const block = document.querySelector('.q-block[data-q="' + state.q + '"]');
+        const ta = block.querySelector('textarea');
+        if (ta) return ta.value.trim().length > 0;
+        return !!block.querySelector('input[type="radio"]:checked');
+      }
+
+      function render() {
+        document.querySelectorAll('.onb-step').forEach(s => { s.hidden = parseInt(s.dataset.step, 10) !== state.step; });
+        document.querySelectorAll('#side-steps li').forEach(li => {
+          const n = parseInt(li.dataset.step, 10);
+          li.classList.toggle('current', n === state.step);
+          li.classList.toggle('done', n < state.step);
+          li.querySelector('.step-dot').innerHTML = n < state.step ? T.icon('check', 13) : n;
+        });
+        document.querySelectorAll('#onb-dots span').forEach((d, i) => d.classList.toggle('on', i + 1 <= state.step));
+        back.hidden = state.step === 1 && state.q === 0;
+        next.hidden = state.step === 5;
+        next.innerHTML = (state.step === 4 ? 'Ver resumen ' : 'Continuar ') + T.icon('arrow-right', 16);
+        const h = document.getElementById('h-step' + state.step);
+        if (h) h.focus();
+        window.scrollTo({ top: 0 });
+        if (state.step === 5) buildSummary();
+      }
+
+      function buildSummary() {
+        const rows = [
+          ['Nombre del show', document.getElementById('show-name').value || '—'],
+          ['Color principal', '<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:50%;background:' + state.primary + ';display:inline-block"></span>' + state.primary + '</span>'],
+          ['Tono de escritura', state.tone || 'Por definir'],
+          ['Voz del podcast', state.voice || 'Por definir'],
+          ['Canales conectados', state.channels.length ? state.channels.join(' · ') : 'Ninguno (puedes conectarlos después)']
+        ];
+        document.getElementById('summary').innerHTML = rows.map(r =>
+          '<div class="row-between" style="padding:10px 0;border-bottom:1px solid var(--border)"><span class="muted" style="font-size:14px">' + r[0] + '</span><strong style="font-size:14.5px;text-align:right">' + r[1] + '</strong></div>'
+        ).join('');
+        T.store.set('show', document.getElementById('show-name').value);
+        T.store.set('tono', state.tone);
+        T.store.set('voz', state.voice);
+      }
+
+      next.addEventListener('click', function () {
+        if (state.step === 1) {
+          const name = document.getElementById('show-name');
+          const ok = name.value.trim().length > 1;
+          document.getElementById('f-show').classList.toggle('has-error', !ok);
+          if (!ok) { name.focus(); return; }
+          state.step = 2; state.q = 0; render(); showQuestion(); return;
+        }
+        if (state.step === 2) {
+          if (!questionAnswered()) {
+            document.getElementById('q-error').style.display = 'block';
+            return;
+          }
+          const tone = document.querySelector('input[name="tone"]:checked');
+          if (tone) state.tone = tone.value;
+          if (state.q < TOTAL_Q - 1) { state.q++; showQuestion(); render(); return; }
+          state.step = 3; render(); return;
+        }
+        state.step++; render();
+      });
+
+      back.addEventListener('click', function () {
+        if (state.step === 2 && state.q > 0) { state.q--; showQuestion(); render(); return; }
+        if (state.step > 1) { state.step--; if (state.step === 2) { state.q = TOTAL_Q - 1; showQuestion(); } render(); }
+      });
+
+      document.getElementById('skip-3').addEventListener('click', function (e) { e.preventDefault(); state.step = 4; render(); });
+      document.getElementById('skip-4').addEventListener('click', function (e) { e.preventDefault(); state.step = 5; render(); });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
